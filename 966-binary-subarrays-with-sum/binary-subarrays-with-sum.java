@@ -1,25 +1,20 @@
 class Solution {
-    public int numSubarraysWithSum(int[] nums, int goal) {
-        int j = 0;
+    public int atMost(int[] nums,int k){
+        int left = 0;
         int count = 0;
         int sum = 0;
-        for(int i=0;i<nums.length;i++){
-            sum += nums[i];
-            while(sum>goal){
-                sum -= nums[j];
-                j++;
+        if(k < 0) return 0;
+        for(int right = 0;right<nums.length;right++){
+            sum += nums[right];
+            while(left<nums.length && sum>k){
+                sum-=nums[left];
+                left++;
             }
-            if(sum==goal){
-                int k = j;
-                while(k<=i && nums[k]==0){
-                    count++;
-                    k++;
-                }
-                if(k<=i && nums[k]==1){
-                    count++;
-                }
-            }
+            count+= right-left+1;
         }
         return count;
+    }
+    public int numSubarraysWithSum(int[] nums, int k) {
+        return atMost(nums,k)-atMost(nums,k-1);
     }
 }
