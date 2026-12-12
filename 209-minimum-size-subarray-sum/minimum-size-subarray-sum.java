@@ -14,7 +14,7 @@ class Solution {
     }
     public int minSubArrayLen(int target, int[] nums) {
         int low = 1;
-        int high = nums.length+1;
+        int high = nums.length;
         while(low<high){
             int mid = (low+high)/2;
             if(findArr(nums,mid,target)){
@@ -22,7 +22,7 @@ class Solution {
             }
             else low = mid+1;
         }
-        if(low==nums.length+1) return 0;
-        return low;
+        if(findArr(nums,low,target)) return low;
+        return 0;
     }
 }
