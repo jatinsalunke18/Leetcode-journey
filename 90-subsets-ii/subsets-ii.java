@@ -1,20 +1,20 @@
 class Solution {
-    void func(int ind,int[] nums,List<List<Integer>> ans,List<Integer> temp){
-        if(ind==nums.length){
+    public void helper(int i,int[] nums,List<Integer> temp,List<List<Integer>> ans){
+        if(i==nums.length){
             ans.add(new ArrayList<>(temp));
-            return; 
+            return;
         }
-        temp.add(nums[ind]);
-        func(ind+1,nums,ans,temp);
+        temp.add(nums[i]);
+        helper(i+1,nums,temp,ans);
+        while( i+1 <nums.length && nums[i] == nums[i+1]) i++;
         temp.remove(temp.size()-1);
-        while(ind+1<nums.length && nums[ind]==nums[ind+1]) ind++;
-        func(ind+1,nums,ans,temp);
+        helper(i+1,nums,temp,ans);
     }
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        Arrays.sort(nums);
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> temp = new ArrayList<>();
-        func(0,nums,ans,temp);
+        Arrays.sort(nums);
+        helper(0,nums,temp,ans);
         return ans;
     }
 }
