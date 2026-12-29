@@ -1,6 +1,6 @@
 class Solution {
     public void helper(int i,int[] nums,List<Integer> temp,List<List<Integer>> ans){
-        if(i==nums.length){
+        if(i>=nums.length){
             ans.add(new ArrayList<>(temp));
             return;
         }
