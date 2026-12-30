@@ -1,19 +1,15 @@
 class Solution {
-    
-    public void func(int i,String s,int open,int close,int n,List<String> ans){
-        if(open>n) return;
-        if(open+close==2*n && open==close){
-            ans.add(s);
+    public void helper(int i,int n,int open,int close,String temp,List<String> ans){
+        if(temp.length()==2*n){
+            ans.add(temp);
             return;
         }
-        func(i+1,s+"(",open+1,close,n,ans);
-        if(open>close){
-            func(i+1,s+")",open,close+1,n,ans);
-        }
+        if(open>close) helper(i+1,n,open,close+1,temp+')',ans);
+        if(open<n) helper(i+1,n,open+1,close,temp+'(',ans);
     }
     public List<String> generateParenthesis(int n) {
         List<String> ans = new ArrayList<>();
-        func(0,"",0,0,n,ans);
+        helper(0,n,0,0,"",ans);
         return ans;
     }
 }
