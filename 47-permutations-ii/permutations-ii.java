@@ -1,25 +1,28 @@
 class Solution {
-    public void helper(int[] nums,boolean[] visited,List<Integer> temp,Set<List<Integer>> set){
+    public void helper(int[] nums,boolean[] visited,List<Integer> temp,List<List<Integer>> ans){
         if(temp.size()==nums.length){
-            set.add(new ArrayList<>(temp));
+            ans.add(new ArrayList<>(temp));
             return;
         }
         for(int i=0;i<nums.length;i++){
+            if(visited[i] || (i > 0 && nums[i] == nums[i-1] && !visited[i-1])) continue;
+
             if(!visited[i]){
                 visited[i] = true;
                 temp.add(nums[i]);
-                helper(nums,visited,temp,set);
-                visited[i] = false;
+                helper(nums,visited,temp,ans);
                 temp.remove(temp.size()-1);
+                visited[i] = false;
             }
         }
     }
 
     public List<List<Integer>> permuteUnique(int[] nums) {
-        Set<List<Integer>> set = new HashSet<>();
+        List<List<Integer>> ans = new ArrayList<>();
         List<Integer> temp = new ArrayList<>();
         boolean visited[] = new boolean[nums.length];
-        helper(nums,visited, temp, set);
-        return new ArrayList<>(set);
+        Arrays.sort(nums);
+        helper(nums,visited, temp, ans);
+        return ans;
     }
 }
